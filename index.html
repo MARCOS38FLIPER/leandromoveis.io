@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Montador de Móveis - Orçamento Rápido</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Estilo do Botão flutuante WhatsApp (Incorporado para não depender do styles.css para isso) */
+    .whatsapp-float {
+      position: fixed;
+      width: 60px; height: 60px;
+      bottom: 40px; right: 40px;
+      background: #25D366;
+      color: #fff;
+      border-radius: 50%;
+      text-align: center;
+      font-size: 30px;
+      box-shadow: 2px 2px 3px rgba(0,0,0,0.3);
+      z-index: 1000;
+      transition: background-color 0.3s;
+    }
+    .whatsapp-float:hover {
+        background: #128C7E;
+    }
+    .whatsapp-float .fab {
+      margin-top: 14px;
+    }
+    /* Estilos do Modal para Galeria (Opcional, pode ir para styles.css) */
+    .modal {
+        display: none; 
+        position: fixed; 
+        z-index: 1001; 
+        padding-top: 60px; 
+        left: 0;
+        top: 0;
+        width: 100%; 
+        height: 100%; 
+        overflow: auto; 
+        background-color: rgb(0,0,0); 
+        background-color: rgba(0,0,0,0.9); 
+    }
+    .modal-content {
+        margin: auto;
+        display: block;
+        width: 80%;
+        max-width: 700px;
+    }
+    .close {
+        position: absolute;
+        top: 15px;
+        right: 35px;
+        color: #f1f1f1;
+        font-size: 40px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+    .close:hover,
+    .close:focus {
+        color: #bbb;
+        text-decoration: none;
+        cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  
+  <header>
+    <nav>
+      <ul>
+        <li><a href="#home">Início</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#orcamento">Orçamento</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="home">
+    <div class="container">
+      <h1>Bem-vindo ao nosso serviço de montagem de móveis!</h1>
+      <p>Com anos de experiência, somos especialistas em montar seus móveis com eficiência e cuidado.</p>
+      <a href="#orcamento" class="btn btn-primary btn-lg mt-3">Solicitar Orçamento Rápido</a>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="container">
+      <h2>Serviços</h2>
+      <ul class="list-unstyled">
+        <li><i class="fas fa-check-circle text-success"></i> Montagem de Móveis para Escritório</li>
+        <li><i class="fas fa-check-circle text-success"></i> Montagem de Móveis para Sala de Estar</li>
+        <li><i class="fas fa-check-circle text-success"></i> Montagem de Móveis para Cozinha</li>
+        <li><i class="fas fa-check-circle text-success"></i> Desmontagem e Remontagem para Mudança</li>
+        <li><i class="fas fa-check-circle text-success"></i> Instalação de Painéis e Prateleiras</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="galeria"> 
+    <div class="container">
+      <h2>Galeria de Trabalhos</h2> 
+      <div class="gallery-container">  
+        <div class="gallery-item"><img src="src/imagens/movel9.jpg" alt="Montagem de estante"></div> 
+        <div class="gallery-item"><img src="src/imagens/movel10.jpg" alt="Montagem de mesa"></div> 
+        <div class="gallery-item"><img src="src/imagens/movel11.jpg" alt="montagem de guarda-roupa"></div> 
+        <div class="gallery-item"><img src="src/imagens/movel1.jpg" alt="montagem de guarda-roupa"></div> 
+        <div class="gallery-item"><img src="src/imagens/movel2.jpg" alt="Montagem de rack"></div> 
+        <div class="gallery-item"><img src="src/imagens/movel3.jpg" alt="Montagem de rack"></div> 
+        <div class="gallery-item"><img src="src/imagens/movel5.jpg" alt="Montagem de rack"></div> 
+        <div class="gallery-item"><img src="src/imagens/movel6.jpg" alt="Montagem de rack"></div> 
+        <div class="gallery-item"><img src="src/imagens/movel7.jpg" alt="Montagem de rack"></div> 
+        <div class="gallery-item"><img src="src/imagens/movel8.jpg" alt="Montagem de rack"></div> 
+        </div>
+    </div> 
+
+    <div id="modal" class="modal"> 
+      <span class="close">&times;</span> 
+      <img class="modal-content" id="modal-img"> 
+    </div> 
+  </section>
+
+  <section id="orcamento" class="container my-5">
+    <h2>Solicitar Orçamento (Via WhatsApp)</h2>
+    <form id="formOrc" class="needs-validation" novalidate>
+      <div class="mb-3">
+        <label for="nome" class="form-label">Nome*</label>
+        <input type="text" id="nome" class="form-control" required minlength="3">
+        <div class="invalid-feedback">Nome mínimo de 3 caracteres.</div>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email (Opcional)</label>
+        <input type="email" id="email" class="form-control">
+        <div class="invalid-feedback">Email inválido.</div>
+      </div>
+      <div class="mb-3">
+        <label for="telefone" class="form-label">Telefone / WhatsApp*</label>
+        <input type="tel" id="telefone" class="form-control phone-mask" required>
+        <div class="invalid-feedback">Telefone é obrigatório.</div>
+      </div>
+      <div class="mb-3">
+        <label for="descricao" class="form-label">Descrição do serviço (Tipo de móvel e localização)*</label>
+        <textarea id="descricao" class="form-control" placeholder="Ex: Montagem de guarda-roupa de 6 portas no bairro de Copacabana" required minlength="10"></textarea>
+        <div class="invalid-feedback">Descrição com mínimo 10 caracteres.</div>
+      </div>
+
+      <button type="submit" class="btn btn-success btn-lg">Enviar Orçamento por WhatsApp</button>
+    </form>
+  </section>
+
+  <section id="contato">
+    <div class="container">
+      <h2>Contato</h2>
+      <p>Telefone e WhatsApp: <a href="https://wa.me/5521974242126" target="_blank">(21) 97424-2126</a></p>
+      <p>Email: seuemail@dominio.com.br</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Montador de Móveis Leandro. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5521974242126?text=Olá! Gostaria de um orçamento de montagem de móveis." 
+     class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
+    <i class="fab fa-whatsapp fab-icon"></i>
+  </a>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.15/jquery.mask.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // 1. Máscara dinâmica do telefone
+    $('.phone-mask').mask('(00) 00000-0000', {
+      onKeyPress: function(val, e, field, options) {
+        // Tenta detectar se é 9 dígitos (celular) ou 8 dígitos (fixo)
+        var newMask = val.replace(/\D/g,'').length > 10 ? '(00) 00000-0000' : '(00) 0000-00009';
+        field.mask(newMask, options);
+      }
+    }); 
+
+   // 2. Captura o submit do formulário (Apenas WhatsApp)
+document.getElementById("formOrc").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const form = document.getElementById('formOrc');
+  
+  // Validação do Bootstrap
+  if (!form.checkValidity()) {
+    form.classList.add('was-validated');
+    return;
+  }
+  form.classList.remove('was-validated');
+
+  // Coleta de dados
+  const nome = document.getElementById("nome").value.trim();
+  const email = document.getElementById("email").value.trim() || 'Não Informado';
+  const telefone = document.getElementById("telefone").value.trim();
+  const descricao = document.getElementById("descricao").value.trim();
+  
+  // Número do WhatsApp do proprietário (DDI+DDD+Número)
+  const numero = "5521974242126"; 
+
+  // CORREÇÃO APLICADA AQUI: Aplique encodeURIComponent SÓ nas variáveis.
+  // A quebra de linha (%0A) e o negrito (*) devem ser literais na string base.
+  const msg = 
+      "*NOVO ORÇAMENTO DE MÓVEIS*" + "%0A" + 
+      "*Nome:* " + encodeURIComponent(nome) + "%0A" + 
+      "*Email:* " + encodeURIComponent(email) + "%0A" + 
+      "*Telefone:* " + encodeURIComponent(telefone) + "%0A" + 
+      "*Descrição:* " + encodeURIComponent(descricao);
+  
+  // Link do WhatsApp
+  // O restante da URL não precisa de encodeURIComponent
+  const url = `https://wa.me/${numero}?text=${msg}`;
+  
+  // Abre o WhatsApp
+  window.open(url, "_blank");
+
+  // Opcional: Feedback e Limpeza
+  alert("Seu pedido de orçamento foi enviado para o WhatsApp! Aguarde nossa resposta.");
+  form.reset();
+});
+    // 3. Lógica do Modal/Galeria
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modal-img");
+    const images = document.querySelectorAll(".gallery-item img");
+    const span = document.getElementsByClassName("close")[0];
+
+    images.forEach(img => {
+        img.onclick = function(){
+            modal.style.display = "block";
+            modalImg.src = this.src;
+        }
+    });
+
+    span.onclick = function() { 
+      modal.style.display = "none";
+    }
+
+    modal.onclick = function(event) {
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>
